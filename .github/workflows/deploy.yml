@@ -1,0 +1,20 @@
+name: Deploy to Local Lab
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  trigger-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Trigger Local Webhook
+        run: |
+          # 1. Cloudflare Tunnel 주소로 요청을 보냅니다.
+          # target 파라미터는 로컬 프로젝트 폴더명과 같아야 합니다.
+          curl -X POST "${{ secrets.DEPLOY_WEBHOOK_URL }}/hooks/deploy?target=resnext-experiment"
+          
+          echo "🚀 배포 요청을 전송했습니다."
